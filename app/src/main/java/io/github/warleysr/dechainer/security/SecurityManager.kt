@@ -7,7 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import io.github.warleysr.dechainer.BuildConfig
+import rikka.shizuku.shared.BuildConfig
 import io.github.warleysr.dechainer.data.DeviceAdmin
 import io.github.warleysr.dechainer.data.ReadingPassage
 import io.github.warleysr.dechainer.tiles.ImpulseLockTileService
@@ -16,6 +16,7 @@ import org.json.JSONObject
 import java.security.SecureRandom
 import java.util.Locale
 import androidx.core.content.edit
+
 
 class SecurityManager {
 
@@ -434,7 +435,7 @@ class SecurityManager {
                 putLong("forced_removal_last_elapsed", now)
             }
 
-            val target = 48L * 60 * 60 * 1000
+            val target = 2160L * 60 * 60 * 1000
             return (target - accumulated).coerceAtLeast(0L)
         }
 

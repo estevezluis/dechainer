@@ -12,7 +12,7 @@ object PermanentRestrictionsManager {
     private const val KEY_EDIT_ACTIVE = "edit_timer_active"
     private const val KEY_EDIT_ACCUMULATED = "edit_timer_accumulated"
     private const val KEY_EDIT_LAST_ELAPSED = "edit_timer_last_elapsed"
-    private const val TARGET_DURATION_MS = 48L * 60 * 60 * 1000
+    private const val TARGET_DURATION_MS = 2160L * 60 * 60 * 1000
 
     const val KEY_REMOVE_DEVICE_OWNER = "remove_device_owner"
     const val KEY_ACTIVITY_BLOCKER = "activity_blocker"

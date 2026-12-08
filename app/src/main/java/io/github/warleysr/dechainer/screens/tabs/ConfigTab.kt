@@ -826,9 +826,9 @@ fun DnsSelectionDialog(
     onApply: (String) -> Unit
 ) {
     val options = listOf(
-        "Cloudflare" to "family.cloudflare-dns.com",
-        "AdGuard DNS" to "family.adguard-dns.com",
-        "CleanBrowsing" to "adult-filter-dns.cleanbrowsing.org"
+        "Mullvad" to "family.dns.mullvad.net",
+        "Mullvad SM" to "all.dns.mullvad.net",
+        "Renounce" to "dns.luisestevez.me",
     )
     
     var selectedOption by remember { 
