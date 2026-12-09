@@ -830,20 +830,15 @@ fun DnsSelectionDialog(
         "Mullvad SM" to "all.dns.mullvad.net",
         "Renounce" to "dns.luisestevez.me",
     )
-    
-    var selectedOption by remember { 
+
+    var selectedOption by remember {
         mutableStateOf(
             when {
                 options.any { it.second == currentDns } -> currentDns
-                currentDns != null -> "custom"
+                currentDns == null -> "family.dns.mullvad.net"
                 else -> null
             }
         )
-    }
-    var customHost by remember { mutableStateOf(if (selectedOption == "custom") currentDns ?: "" else "") }
-
-    val isCustomValid = remember(customHost) {
-        customHost.matches(Regex("^([a-z0-9]+(-[a-z0-9]+)*\\.)+[a-z]{2,}\$"))
     }
 
     AlertDialog(
@@ -870,38 +865,7 @@ fun DnsSelectionDialog(
                         }
                     }
                 }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = !isLoading) { selectedOption = "custom" }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(
-                        selected = selectedOption == "custom",
-                        onClick = { selectedOption = "custom" },
-                        enabled = !isLoading
-                    )
-                    Text(stringResource(R.string.custom), fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
-                }
-                if (selectedOption == "custom") {
-                    OutlinedTextField(
-                        value = customHost,
-                        onValueChange = { customHost = it },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp),
-                        placeholder = { Text(stringResource(R.string.dns_host_hint)) },
-                        singleLine = true,
-                        enabled = !isLoading,
-                        isError = !isCustomValid && customHost.isNotEmpty(),
-                        supportingText = {
-                            if (!isCustomValid && customHost.isNotEmpty()) {
-                                Text(stringResource(R.string.invalid_dns_host))
-                            }
-                        }
-                    )
-                }
+
                 if (errorRes != null) {
                     Text(
                         text = stringResource(errorRes),
@@ -913,15 +877,11 @@ fun DnsSelectionDialog(
             }
         },
         confirmButton = {
-            val canApply = selectedOption != null && (selectedOption != "custom" || isCustomValid) && !isLoading
+            val canApply = selectedOption != null && !isLoading
             TextButton(
                 enabled = canApply,
-                onClick = { 
-                    val finalHost = when(selectedOption) {
-                        "custom" -> customHost
-                        else -> selectedOption
-                    }
-                    onApply(finalHost!!)
+                onClick = {
+                    onApply(selectedOption!!)
                 }
             ) {
                 if (isLoading) {
@@ -944,15 +904,12 @@ fun LanguageSelectionDialog(
     onDismiss: () -> Unit,
     onApply: (String) -> Unit
 ) {
-    val context = LocalContext.current
-    val currentLocale = LocaleUtils.getLocale(context)
     val options = listOf(
-        "en" to "English",
-        "pt" to "Português"
+        "en" to "English"
     )
     
-    var selectedOption by remember { 
-        mutableStateOf(if (currentLocale.startsWith("pt")) "pt" else "en")
+    var selectedOption by remember {
+        mutableStateOf("en")
     }
 
     AlertDialog(
