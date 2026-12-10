@@ -45,10 +45,9 @@ class SecurityManager {
 
     companion object {
         private const val CHAR_POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-
-        const val IMPULSE_MIN_DURATION_MINUTES = 15
-        const val IMPULSE_MAX_DURATION_MINUTES = 360
-        const val IMPULSE_DEFAULT_DURATION_MINUTES = 60
+        const val IMPULSE_MIN_DURATION_MINUTES = 60 * 336 // 14 days
+        const val IMPULSE_MAX_DURATION_MINUTES = 60 * 672 * 2 // 56 days
+        const val IMPULSE_DEFAULT_DURATION_MINUTES = 60 * 672 // 28 days
 
         const val TETRIS_MIN_MINUTES = 1
         const val TETRIS_MAX_MINUTES = 15
